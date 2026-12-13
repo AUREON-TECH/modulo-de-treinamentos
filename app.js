@@ -664,9 +664,26 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
 (async()=>{
   if(!db){authScreen('Falha ao carregar a conexão segura. Atualize a página.');return;}
   const {data}=await db.auth.getSession();
-  await bootSession(data.session);
+  let session=data.session,portalStore=null;
+  if(!session){
+    // Login único: reaproveita a sessão do PORTAL X (mesma origem, mesmo Supabase).
+    try{
+      for(const store of [localStorage,sessionStorage]){
+        const saved=JSON.parse(store.getItem('portal-x-session-v1')||'null');
+        if(saved&&saved.access_token&&saved.refresh_token&&!(saved.savedAt&&Date.now()-saved.savedAt>30*24*3600*1000)){
+          const adopted=await db.auth.setSession({access_token:saved.access_token,refresh_token:saved.refresh_token});
+          if(adopted.data?.session){session=adopted.data.session;portalStore=store;break}
+        }
+      }
+    }catch{}
+  }
+  await bootSession(session);
   db.auth.onAuthStateChange((event,session)=>{
     if(event==='SIGNED_IN'&&session&&session.user.id!==S.user?.id)setTimeout(()=>bootSession(session),0);
     if(event==='SIGNED_OUT')setTimeout(()=>bootSession(null),0);
+    // Mantém a sessão do PORTAL X sincronizada após refresh de token.
+    if(session&&portalStore&&(event==='TOKEN_REFRESHED'||event==='SIGNED_IN')){
+      try{portalStore.setItem('portal-x-session-v1',JSON.stringify({...session,savedAt:Date.now()}))}catch{}
+    }
   });
 })();
