@@ -93,7 +93,7 @@ function renderTrainings(){
  });
  const byCat=TRAINING_CATEGORIES.map(cat=>[cat,visible.filter(v=>trainingCategory(v)===cat)]).filter(([,list])=>list.length);
  app.innerHTML=`
- <section class="brand-banner"><img src="${window.CAPTA_BRAND_BANNER}" alt="CAPTA EVOLVE — Escola de Captação" /></section>
+ <section class="brand-banner" style="border:1px solid rgba(212,175,55,.35);border-radius:24px;overflow:hidden;margin-bottom:20px;background:#000"><img src="${window.CAPTA_BRAND_BANNER}" style="display:block;width:100%;max-width:100%;height:auto" alt="CAPTA EVOLVE — Escola de Captação" /></section>
  <section class="hero compact"><div class="eyebrow">CAPTA EVOLVE • TREINAMENTOS DA CAPTAÇÃO</div>
   <h1>Treinamentos em vídeo</h1>
   <p>Vídeos do Raphael para a equipe de captação: abordagem, qualificação, objeções e fechamento do agendamento. Assista, marque como assistido e evolua no ponto.</p>

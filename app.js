@@ -231,7 +231,7 @@ function authScreen(message=''){
   app.innerHTML=`<section class="auth-page">
     <div class="auth-glow one"></div><div class="auth-glow two"></div>
     <div class="auth-card">
-      <div class="auth-brand-img"><img src="${window.CAPTA_BRAND_BANNER}" alt="CAPTA EVOLVE — Escola de Captação" /></div>
+      <div class="auth-brand-img" style="margin-bottom:26px;border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,55,.35);background:#000"><img src="${window.CAPTA_BRAND_BANNER}" style="display:block;width:100%;max-width:100%;height:auto" alt="CAPTA EVOLVE — Escola de Captação" /></div>
       <div class="eyebrow">UNIVERSIDADE INTERNA</div>
       <h1>${signup?'Crie seu acesso':'Entre na sua jornada'}</h1>
       <p>${signup?'Seu progresso, XP, ranking e certificados ficam salvos na nuvem.':'Continue exatamente de onde parou, em qualquer dispositivo.'}</p>

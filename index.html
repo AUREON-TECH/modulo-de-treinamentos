@@ -14,13 +14,13 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="pwa-icon-192.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="CAPTA EVOLVE">
-        <img class="brand-img" id="brandImg" alt="CAPTA EVOLVE — Escola de Captação" />
+        <img class="brand-img" id="brandImg" width="46" height="46" style="width:46px;height:46px;max-width:46px;max-height:46px;border-radius:12px;object-fit:cover;border:1px solid rgba(212,175,55,.45);background:#000;flex:none" alt="CAPTA EVOLVE — Escola de Captação" />
         <span><strong>CAPTA</strong><small>EVOLVE</small></span>
       </a>
       <div class="top-actions">
@@ -50,11 +50,11 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
-  <script src="brand.js"></script>
+  <script src="brand.js?v=17"></script>
   <script>document.getElementById("brandImg").src=window.CAPTA_BRAND_ICON;</script>
-  <script src="app.js" defer></script>
-  <script src="laboratorio.js" defer></script>
-  <script src="videos.js" defer></script>
+  <script src="app.js?v=17" defer></script>
+  <script src="laboratorio.js?v=17" defer></script>
+  <script src="videos.js?v=17" defer></script>
   <script src="pwa.js" defer></script>
 </body>
 </html>
