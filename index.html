@@ -20,7 +20,7 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="CAPTA EVOLVE">
-        <span class="brand-mark">C</span>
+        <img class="brand-img" id="brandImg" alt="CAPTA EVOLVE — Escola de Captação" />
         <span><strong>CAPTA</strong><small>EVOLVE</small></span>
       </a>
       <div class="top-actions">
@@ -50,6 +50,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
   <script src="supabase-config.js"></script>
+  <script src="brand.js"></script>
+  <script>document.getElementById("brandImg").src=window.CAPTA_BRAND_ICON;</script>
   <script src="app.js" defer></script>
   <script src="laboratorio.js" defer></script>
   <script src="videos.js" defer></script>
