@@ -4,10 +4,12 @@
    Dados na tabela capta_academy_video_lessons (já existente).
    A categoria do módulo vai no 1º item de learning_points como "__cat:<nome>". */
 
-const TRAINING_CATEGORIES=['Abordagem','Qualificação do casal','Perfil','Objeções','Fechamento do agendamento','Postura no ponto'];
+const TRAINING_CATEGORIES=['Abertura','Abordagem','Qualificação do casal','Perfil','Objeções','Fechamento do agendamento','Postura no ponto'];
 const LEGACY_CATEGORY={'vid-capta-01':'Abordagem','vid-capta-02':'Qualificação do casal','vid-liner-01':'Abordagem','vid-liner-02':'Perfil','vid-closer-01':'Objeções','vid-closer-02':'Fechamento do agendamento'};
+const OFFICIAL_TRAININGS=[
+ {id:'capta-evolve-01-abertura',official:true,track:'captador',title:'CAPTA EVOLVE 01 — Por que o CAPTA EVOLVE foi criado',summary:'Abertura do CAPTA EVOLVE: o Raphael conta por que a escola foi criada, na primeira pergunta da Josyene. A continuação vem nos próximos vídeos.',duration_minutes:1,duration_label:'49s',sort_order:0,video_url:'https://youtu.be/x8fsJSr6spU',learning_points:['__cat:Abertura','Assista à abertura e entenda por que o CAPTA EVOLVE existe.','A continuação do manifesto vem nos próximos vídeos.']}
+];
 const EXAMPLE_TRAININGS=[
- {id:'exemplo-abordagem',example:true,track:'captador',title:'EXEMPLO — Abordagem em 20 segundos',summary:'Como abrir a conversa no ponto sem pressionar o casal. Substitua pelo vídeo do Raphael.',duration_minutes:5,video_url:'',learning_points:['__cat:Abordagem','Apresente-se e peça permissão para explicar.','Frase de abertura curta e respeitosa.','Respeite o não e libere a passagem.']},
  {id:'exemplo-qualificacao',example:true,track:'captador',title:'EXEMPLO — Qualificação sem constranger',summary:'Perguntas de perfil na ordem certa, sem parecer interrogatório. Substitua pelo vídeo do Raphael.',duration_minutes:7,video_url:'',learning_points:['__cat:Qualificação do casal','Confirme renda, carro, casa e cartão conforme o perfil vigente.','Nunca invente resposta do casal.','Dúvida de critério: confirme com o líder.']},
  {id:'exemplo-objecoes',example:true,track:'captador',title:'EXEMPLO — Quebrando a objeção "estou com pressa"',summary:'Respostas verdadeiras para as objeções mais comuns no ponto. Substitua pelo vídeo do Raphael.',duration_minutes:6,video_url:'',learning_points:['__cat:Objeções','Ouça a objeção inteira antes de responder.','Explique tempo e condições reais, sem reduzir artificialmente.','Benefício só o que estiver nas regras oficiais.']},
  {id:'exemplo-fechamento',example:true,track:'captador',title:'EXEMPLO — Fechando o agendamento',summary:'Recapitulação do combinado: horário, local e o que o casal recebe. Substitua pelo vídeo do Raphael.',duration_minutes:5,video_url:'',learning_points:['__cat:Fechamento do agendamento','Confirme horário, local e duração prevista.','Recapitule brindes/condições pelas regras oficiais.','Passe as informações certas para a sala.']}
@@ -58,7 +60,7 @@ async function videoAulas(){
  const {data,error}=await db.from('capta_academy_video_lessons').select('*').order('sort_order');
  if(error){app.innerHTML='<div class="empty">Não foi possível carregar os treinamentos.</div>';return}
  const hidden=hiddenExamples();
- videoList=[...(data||[]),...localTrainings(),...EXAMPLE_TRAININGS.filter(x=>!hidden.includes(x.id))];
+ videoList=[...OFFICIAL_TRAININGS,...(data||[]).filter(v=>!OFFICIAL_TRAININGS.some(o=>o.id===v.id||o.video_url===v.video_url)),...localTrainings(),...EXAMPLE_TRAININGS.filter(x=>!hidden.includes(x.id))];
  renderTrainings();
 }
 
@@ -69,12 +71,12 @@ function trainingCard(v){
   <div class="training-body">
    <div class="module-num">${safe(trainingCategory(v).toUpperCase())}${v.example?' • EXEMPLO':''}${v.local?' • NESTE APARELHO':''}</div>
    <h3>${safe(v.title)}</h3><p>${safe(v.summary||'')}</p>
-   <div class="module-meta"><span class="pill">${Number(v.duration_minutes)||0} min</span><span class="pill">${safe(trackLabel(v.track))}</span></div>
+   <div class="module-meta"><span class="pill">${safe(v.duration_label||((Number(v.duration_minutes)||0)+' min'))}</span><span class="pill">${safe(trackLabel(v.track))}</span></div>
   </div>
   <div class="training-actions">
    <button class="${embed?'primary-btn':'secondary-btn'}" onclick="openVideoLesson('${v.id}')">${embed?'▶ Assistir':'Ver roteiro'}</button>
    ${v.example?`<button class="ghost-btn" onclick="hideExample('${v.id}')">Remover exemplo</button>`:''}
-   ${S.isManager&&!v.example?`<button class="ghost-btn danger-action" onclick="deleteTraining('${v.id}')">Excluir</button>`:''}
+   ${S.isManager&&!v.example&&!v.official?`<button class="ghost-btn danger-action" onclick="deleteTraining('${v.id}')">Excluir</button>`:''}
   </div>
  </article>`;
 }
@@ -188,7 +190,7 @@ function openVideoLesson(id){
   ?`<video src="${safe(embed.slice(5))}" controls playsinline style="width:100%;aspect-ratio:16/9;display:block;background:#000"></video>`
   :`<iframe src="${embed}" style="width:100%;aspect-ratio:16/9;border:0;display:block" title="${safe(v.title)}" allow="accelerometer;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
  app.innerHTML=`<section class="hero compact"><div class="eyebrow">TREINAMENTO • ${safe(trainingCategory(v).toUpperCase())}</div><h1>${safe(v.title)}</h1><p>${safe(v.summary||'')}</p>
- <div class="module-meta"><span class="pill">${Number(v.duration_minutes)||0} min</span><span class="pill">${safe(trackLabel(v.track))}</span>${watched?'<span class="pill">✓ Assistido</span>':''}</div>
+ <div class="module-meta"><span class="pill">${safe(v.duration_label||((Number(v.duration_minutes)||0)+' min'))}</span><span class="pill">${safe(trackLabel(v.track))}</span>${watched?'<span class="pill">✓ Assistido</span>':''}</div>
  <div class="hero-actions"><a href="#videoaulas" class="secondary-btn">← Voltar aos treinamentos</a>
  ${v.example?'':`<button id="watchedBtn" class="primary-btn" ${watched?'disabled':''} onclick="markWatched('${v.id}')">${watched?'✓ Assistido':'Marcar como assistido'}</button>`}</div></section>
  ${embed?`<section class="card" style="overflow:hidden;padding:0">${player}</section>`:'<div class="notice">O vídeo ainda não foi publicado. Use o roteiro abaixo para estudar com sua liderança.</div>'}
