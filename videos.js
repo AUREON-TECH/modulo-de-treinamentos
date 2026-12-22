@@ -9,11 +9,7 @@ const LEGACY_CATEGORY={'vid-capta-01':'Abordagem','vid-capta-02':'Qualificação
 const OFFICIAL_TRAININGS=[
  {id:'capta-evolve-01-abertura',official:true,track:'captador',title:'CAPTA EVOLVE 01 — Por que o CAPTA EVOLVE foi criado',summary:'Abertura do CAPTA EVOLVE: o Raphael conta por que a escola foi criada, na primeira pergunta da Josyene. A continuação vem nos próximos vídeos.',duration_minutes:1,duration_label:'49s',sort_order:0,video_url:'https://youtu.be/x8fsJSr6spU',learning_points:['__cat:Abertura','Assista à abertura e entenda por que o CAPTA EVOLVE existe.','A continuação do manifesto vem nos próximos vídeos.']}
 ];
-const EXAMPLE_TRAININGS=[
- {id:'exemplo-qualificacao',example:true,track:'captador',title:'EXEMPLO — Qualificação sem constranger',summary:'Perguntas de perfil na ordem certa, sem parecer interrogatório. Substitua pelo vídeo do Raphael.',duration_minutes:7,video_url:'',learning_points:['__cat:Qualificação do casal','Confirme renda, carro, casa e cartão conforme o perfil vigente.','Nunca invente resposta do casal.','Dúvida de critério: confirme com o líder.']},
- {id:'exemplo-objecoes',example:true,track:'captador',title:'EXEMPLO — Quebrando a objeção "estou com pressa"',summary:'Respostas verdadeiras para as objeções mais comuns no ponto. Substitua pelo vídeo do Raphael.',duration_minutes:6,video_url:'',learning_points:['__cat:Objeções','Ouça a objeção inteira antes de responder.','Explique tempo e condições reais, sem reduzir artificialmente.','Benefício só o que estiver nas regras oficiais.']},
- {id:'exemplo-fechamento',example:true,track:'captador',title:'EXEMPLO — Fechando o agendamento',summary:'Recapitulação do combinado: horário, local e o que o casal recebe. Substitua pelo vídeo do Raphael.',duration_minutes:5,video_url:'',learning_points:['__cat:Fechamento do agendamento','Confirme horário, local e duração prevista.','Recapitule brindes/condições pelas regras oficiais.','Passe as informações certas para a sala.']}
-];
+const EXAMPLE_TRAININGS=[];
 
 function videoEmbedLink(raw){
  try{
@@ -69,7 +65,7 @@ function trainingCard(v){
  return `<article class="card training-card ${watched?'watched':''}">
   <div class="training-thumb">${thumb?`<img src="${thumb}" alt="" loading="lazy">`:'<span class="training-play">▶</span>'}${watched?'<span class="training-badge done">✓ Assistido</span>':embed?'<span class="training-badge">Vídeo disponível</span>':'<span class="training-badge muted">Aguardando vídeo</span>'}</div>
   <div class="training-body">
-   <div class="module-num">${safe(trainingCategory(v).toUpperCase())}${v.example?' • EXEMPLO':''}${v.local?' • NESTE APARELHO':''}</div>
+   <div class="module-num">${safe(trainingCategory(v).toUpperCase())}${v.local?' • NESTE APARELHO':''}</div>
    <h3>${safe(v.title)}</h3><p>${safe(v.summary||'')}</p>
    <div class="module-meta"><span class="pill">${safe(v.duration_label||((Number(v.duration_minutes)||0)+' min'))}</span><span class="pill">${safe(trackLabel(v.track))}</span></div>
   </div>
