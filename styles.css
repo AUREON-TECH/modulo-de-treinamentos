@@ -31,3 +31,49 @@ body{background:radial-gradient(circle at 85% -10%,rgba(212,175,55,.14),transpar
 .auth-brand-img{margin-bottom:26px;border-radius:18px;overflow:hidden;border:1px solid rgba(212,175,55,.35);background:#000}
 .auth-brand-img img{display:block;width:100%;height:auto;aspect-ratio:1280/608;object-fit:contain}
 @media(max-width:620px){.brand-img{width:40px;height:40px}.brand-banner{border-radius:18px;margin-bottom:14px}}
+
+/* cuidado 23/12: continuar de onde parou, busca com limpar, voltar ao Portal */
+.portal-back{border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800;color:var(--accent2);background:rgba(212,175,55,.07);white-space:nowrap}
+.continuar-treino{padding:22px;margin-bottom:18px;border-color:rgba(212,175,55,.4);background:linear-gradient(145deg,rgba(212,175,55,.14),rgba(10,24,39,.97))}
+.continuar-treino h2{margin:8px 0 6px;font-size:24px;line-height:1.15}
+.continuar-treino p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}
+.continuar-treino .hero-actions{margin-top:16px}
+.continuar-treino .primary-btn{font-size:15px;padding:14px 20px}
+.continuar-progresso{display:flex;align-items:center;gap:12px;margin-top:14px}
+.continuar-progresso .progress-track{flex:1;margin:0}
+.continuar-progresso b{color:var(--accent2);font-size:13px;white-space:nowrap}
+.search-wrap{position:relative}
+.search-wrap input[type=search]{padding-right:48px!important}
+.search-clear{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#1c1c1c;color:#fff;font-weight:900}
+.empty .secondary-btn{margin-top:14px}
+.auth-portal{display:block;text-align:center;margin-top:14px;color:var(--muted);font-size:13px;font-weight:700}
+.brand-banner{max-width:720px;margin-left:auto;margin-right:auto}
+@media(max-width:620px){
+  .portal-back{padding:8px 11px}
+  .portal-back span{display:none}
+  .brand-banner{display:none}
+  .continuar-treino{padding:18px}
+  .continuar-treino h2{font-size:21px}
+  .continuar-treino .primary-btn{width:100%}
+}
+
+/* cuidado volta 2 (24/12): login claro, proximo treinamento na home */
+.senha-wrap{position:relative;display:block}
+.senha-wrap input{padding-right:86px!important}
+.toggle-senha{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:1px solid var(--line);background:#1c1c1c;color:var(--accent2);border-radius:9px;padding:7px 10px;font-size:11px;font-weight:800;min-height:34px}
+.auth-hint{color:var(--muted);font-size:11px;font-weight:600}
+.auth-erro{padding:12px;border-radius:12px;background:rgba(255,107,117,.1);border:1px solid rgba(255,107,117,.4);color:#ffd7da;font-size:13px;line-height:1.5;font-weight:700}
+#proximoTreinoHome .hero-actions{align-items:center}
+@media(max-width:620px){#proximoTreinoHome .secondary-btn{width:100%;text-align:center}}
+
+/* cuidado volta 3 (25/12): sequencia de dias assistindo */
+.sequencia-treino{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid rgba(212,175,55,.32);border-radius:14px;background:rgba(212,175,55,.07);flex-wrap:wrap}
+.seq-fogo{font-size:24px;line-height:1}
+.seq-texto{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}
+.seq-texto strong{font-size:14px;line-height:1.35}
+.seq-texto small{color:var(--muted);font-size:11px}
+.seq-semana{display:flex;gap:5px}
+.seq-dia{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--muted);border:1px solid var(--line);background:#141414}
+.seq-dia.feito{background:linear-gradient(145deg,var(--accent2),#b98a3e);color:#1a1405;border-color:rgba(212,175,55,.55)}
+.seq-dia.hoje{outline:2px solid rgba(244,214,124,.65);outline-offset:1px}
+@media(max-width:620px){.seq-semana{width:100%}.seq-dia{flex:1;height:30px;border-radius:9px}}
